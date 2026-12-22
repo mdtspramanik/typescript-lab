@@ -318,3 +318,61 @@ console.log(
   `\nEmployee Name: ${employee2.name}, Employee ID: ${employee2.employeeId}, Monthly Salary: $${employee2.salary}`,
   `\nEmployee Name: ${employee3.name}, Employee ID: ${employee3.employeeId}, Monthly Salary: $${employee3.salary}`,
 );
+
+/**
+ * --------------------------------------- Generics ---------------------------------------
+ */
+
+interface ApiResponse<T> {
+  status: number;
+  message: string;
+  data: T;
+}
+
+interface salaryDetails {
+  employeeId: string;
+  employeeName: string;
+  monthlySalary: number;
+  annualSalary: number;
+  bonus?: number; // Optional property for bonus
+}
+
+interface employeeDetails {
+  employeeId: string;
+  employeeName: string;
+  department: string;
+  position: string;
+  yearsOfExperience: number;
+}
+
+// Example usage of the ApiResponse interface with a specific type
+const employeeApiResponse: ApiResponse<salaryDetails> = {
+  status: 200,
+  message: "Employee salary information retrieved successfully.",
+  data: {
+    employeeId: "EMP001",
+    employeeName: "John Doe",
+    monthlySalary: 1200,
+    annualSalary: 14400,
+    bonus: 500,
+  },
+};
+
+// Example usage of the ApiResponse interface with another specific type
+const employeeDetailsApiResponse: ApiResponse<employeeDetails> = {
+  status: 200,
+  message: "Employee details retrieved successfully.",
+  data: {
+    employeeId: "EMP001",
+    employeeName: "John Doe",
+    department: "Engineering",
+    position: "Software Engineer",
+    yearsOfExperience: 5,
+  },
+};
+
+// Log the API responses to the console
+console.log(
+  `Employee Salary API Response: ${JSON.stringify(employeeApiResponse, null, 2)}`,
+  `\nEmployee Details API Response: ${JSON.stringify(employeeDetailsApiResponse, null, 2)}`,
+);
