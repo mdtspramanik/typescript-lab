@@ -323,6 +323,8 @@ console.log(
  * --------------------------------------- Generics ---------------------------------------
  */
 
+console.log("\n--- API Response Information ---");
+
 interface ApiResponse<T> {
   status: number;
   message: string;
@@ -376,3 +378,49 @@ console.log(
   `Employee Salary API Response: ${JSON.stringify(employeeApiResponse, null, 2)}`,
   `\nEmployee Details API Response: ${JSON.stringify(employeeDetailsApiResponse, null, 2)}`,
 );
+
+/**
+ * --------------------------------------- Type Narrowing ---------------------------------------
+ */
+
+console.log("\n--- Employee Information ---");
+
+// Function to print employee ID based on its type (number or string)
+function printEmployeeId(info: string | number) {
+  if (typeof info === "string") {
+    return `Employee ID: ${info}`;
+  } else if (typeof info === "number") {
+    return `Working for: ${info} years`;
+  }
+  return "Invalid employee ID type.";
+}
+
+// Call the function with a string
+console.log(printEmployeeId("EMP001"));
+
+// Call the function with a number
+console.log(printEmployeeId(3));
+
+// Define two classes to demonstrate type narrowing using instanceof
+class ageOfEmployee {
+  constructor(public age: number) {}
+}
+
+class salaryOfEmployee {
+  constructor(public salary: number) {}
+}
+
+function printEmployeeDetails(employee: ageOfEmployee | salaryOfEmployee) {
+  if (employee instanceof ageOfEmployee) {
+    return `Age: ${employee.age}`;
+  } else if (employee instanceof salaryOfEmployee) {
+    return `Salary: ${employee.salary}`;
+  }
+  return "Invalid employee details type.";
+}
+
+// Call the function with an instance of ageOfEmployee
+console.log(printEmployeeDetails(new ageOfEmployee(30)));
+
+// Call the function with an instance of salaryOfEmployee
+console.log(printEmployeeDetails(new salaryOfEmployee(2000)));
