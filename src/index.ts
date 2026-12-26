@@ -331,7 +331,7 @@ interface ApiResponse<T> {
   data: T;
 }
 
-interface salaryDetails {
+interface SalaryDetails {
   employeeId: string;
   employeeName: string;
   monthlySalary: number;
@@ -339,7 +339,7 @@ interface salaryDetails {
   bonus?: number; // Optional property for bonus
 }
 
-interface employeeDetails {
+interface EmployeeDetails {
   employeeId: string;
   employeeName: string;
   department: string;
@@ -348,7 +348,7 @@ interface employeeDetails {
 }
 
 // Example usage of the ApiResponse interface with a specific type
-const employeeApiResponse: ApiResponse<salaryDetails> = {
+const employeeApiResponse: ApiResponse<SalaryDetails> = {
   status: 200,
   message: "Employee salary information retrieved successfully.",
   data: {
@@ -361,7 +361,7 @@ const employeeApiResponse: ApiResponse<salaryDetails> = {
 };
 
 // Example usage of the ApiResponse interface with another specific type
-const employeeDetailsApiResponse: ApiResponse<employeeDetails> = {
+const employeeDetailsApiResponse: ApiResponse<EmployeeDetails> = {
   status: 200,
   message: "Employee details retrieved successfully.",
   data: {
@@ -424,3 +424,50 @@ console.log(printEmployeeDetails(new ageOfEmployee(30)));
 
 // Call the function with an instance of salaryOfEmployee
 console.log(printEmployeeDetails(new salaryOfEmployee(2000)));
+
+/**
+ * --------------------------------------- Utility Types ---------------------------------------
+ */
+
+console.log("\n--- Employee Salary Information Update ---");
+
+interface EmployeeSalaryInfo {
+  employeeId: string;
+  employeeName: string;
+  monthlySalary: number;
+  annualSalary: number;
+  bonus?: number; // Optional property for bonus
+}
+
+// Function to update employee salary information using Partial utility type to allow partial updates
+function updateEmployeeInfo(
+  employeeId: string,
+  updates: Partial<EmployeeSalaryInfo>,
+): void {
+  console.log(
+    `Updating employee salary information for Employee ID: ${employeeId} with`,
+    updates,
+  );
+}
+
+updateEmployeeInfo("EMP001", { employeeName: "John Smith" });
+
+// Using Pick utility type to create a new type with only selected properties from EmployeeSalaryInfo
+type EmployeeSalaryInfoRequired = Pick<
+  EmployeeSalaryInfo,
+  "employeeId" | "employeeName"
+>;
+
+// Using Omit utility type to create a new type by omitting the "annualSalary" property from EmployeeSalaryInfo
+type EmployeeSalaryInfoOptional = Omit<EmployeeSalaryInfo, "annualSalary">;
+
+type PromotionEligibility = "eligible" | "notEligible" | "pending";
+
+// Using Record utility type to create a new type that maps PromotionEligibility to a number
+type PromotionEligibilityByScore = Record<PromotionEligibility, number>;
+
+const score: PromotionEligibilityByScore = {
+  eligible: 10,
+  notEligible: 3,
+  pending: 7,
+};
