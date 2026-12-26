@@ -471,3 +471,28 @@ const score: PromotionEligibilityByScore = {
   notEligible: 3,
   pending: 7,
 };
+
+/**
+ * --------------------------------------- Async & Fetch ---------------------------------------
+ */
+
+interface EmployeeInfo {
+  id: number;
+  name: string;
+  email: string;
+}
+
+async function fetchEmployeeInfo(): Promise<EmployeeInfo[]> {
+  const response = await fetch("https://jsonplaceholder.typicode.com/users");
+  const data: EmployeeInfo[] = await response.json();
+  return data;
+}
+
+async function displayEmployeeInfo() {
+  const employees = await fetchEmployeeInfo();
+  employees.forEach((employee) => {
+    console.log(`Employee: ${employee.name}, Email: ${employee.email}`);
+  });
+}
+
+displayEmployeeInfo();
